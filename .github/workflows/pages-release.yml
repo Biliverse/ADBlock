@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install Node Dependencies
-        uses: ./.github/actions/node-build
+        uses: ./.github/actions/setup-node
         with:
           package-token: ${{ secrets.PACKAGE_TOKEN }}
       - uses: cloudflare/wrangler-action@v4

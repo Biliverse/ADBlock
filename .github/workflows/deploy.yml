@@ -9,6 +9,10 @@ permissions:
   actions: read
   contents: read
 
+concurrency:
+  group: adblock-dev
+  cancel-in-progress: true
+
 jobs:
   dev:
     uses: ./.github/workflows/dev.yml
@@ -19,10 +23,8 @@ jobs:
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v7
-        with:
-          ref: dev
       - name: Install Node Dependencies
-        uses: ./.github/actions/node-build
+        uses: ./.github/actions/setup-node
         with:
           package-token: ${{ secrets.PACKAGE_TOKEN }}
       - name: Deploy Cloudflare Pages
@@ -39,11 +41,10 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v7
         with:
-          ref: dev
           submodules: recursive
           token: ${{ secrets.SUBMODULE_TOKEN }}
       - name: Install Node Dependencies
-        uses: ./.github/actions/node-build
+        uses: ./.github/actions/setup-node
         with:
           package-token: ${{ secrets.PACKAGE_TOKEN }}
       - name: Deploy Cloudflare Worker
@@ -66,8 +67,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GIST_TOKEN }}
         run: |
           node --input-type=module <<'JS'
-          import { readFile, writeFile } from "node:fs/promises";
-          const names = ["request.dev.bundle.js","response.dev.bundle.js","BiliBili.ADBlock.dev.sgmodule","BiliBili.ADBlock.dev.plugin","BiliBili.ADBlock.dev.snippet","BiliBili.ADBlock.dev.stoverride","BiliBili.ADBlock.dev.srmodule","BiliBili.ADBlock.dev.yaml","config.dev.bundle.js","BiliBili.ADBlock.dev.boxjs.json"];
+          import { readdir, readFile, writeFile } from "node:fs/promises";
+          const names = await readdir("dist");
           const files = Object.fromEntries(await Promise.all(names.map(async name => [name, { content: await readFile(`dist/${name}`, "utf8") }])));
           await writeFile("gist-update.json", JSON.stringify({ description: "📺 BiliBili: 🛡️ ADBlock β", files }));
           JS
