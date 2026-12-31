@@ -1,4 +1,4 @@
-import { defineConfig } from "@iringo/arguments-builder";
+import { defineConfig } from "@nsnanocat/arguments-builder";
 
 const endpoint = {
 	key: "endpoint",
@@ -15,7 +15,7 @@ const endpoint = {
 export default defineConfig({
 	args: [endpoint],
 	output: {
-		surge: { path: "./dist/BiliBili.ADBlock.Rewrite.sgmodule", template: "./template/surge.rewrite.handlebars", transformEgern: { enable: true, path: "./dist/BiliBili.ADBlock.Rewrite.yaml" } },
+		surge: { path: "./dist/BiliBili.ADBlock.Rewrite.sgmodule", template: "./template/surge.rewrite.handlebars", transformEgern: { path: "./dist/BiliBili.ADBlock.Rewrite.yaml" } },
 		loon: { path: "./dist/BiliBili.ADBlock.Rewrite.plugin", template: "./template/loon.rewrite.handlebars" },
 		customItems: [
 			{ path: "./dist/BiliBili.ADBlock.Rewrite.srmodule", template: "./template/shadowrocket.rewrite.handlebars" },

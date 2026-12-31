@@ -1,10 +1,9 @@
-import { type ArgumentItem, defineConfig } from "@iringo/arguments-builder";
+import { type ArgumentItem, defineConfig } from "@nsnanocat/arguments-builder";
 
 export const output = {
 	surge: {
 		path: "./dist/BiliBili.ADBlock.sgmodule",
 		transformEgern: {
-			enable: true,
 			path: "./dist/BiliBili.ADBlock.yaml",
 		},
 	},
@@ -25,11 +24,7 @@ export const output = {
 			template: "./template/quantumultx.handlebars",
 		},
 	],
-	dts: {
-		isExported: true,
-		path: "./src/types.d.ts",
-	},
-	boxjsSettings: {
+	boxjs: {
 		path: "./template/boxjs.settings.json",
 		scope: "@Biliverse.ADBlock.Settings",
 	},
@@ -281,7 +276,7 @@ export const storage: ArgumentItem[] = [
 		name: "[储存] 配置类型",
 		defaultValue: "PersistentStore",
 		type: "string",
-		exclude: ["boxjs", "dts"],
+		exclude: ["boxjs", "preferences", "dts"],
 		options: [
 			{ key: "Argument", label: "优先使用 $argument，其次使用 PersistentStore (BoxJS)，最后使用默认配置" },
 			{ key: "PersistentStore", label: "优先使用 PersistentStore (BoxJS)，其次使用 $argument，最后使用默认配置" },
@@ -310,6 +305,6 @@ export const logLevel: ArgumentItem[] = [
 ];
 
 export default defineConfig({
-	output,
+	output: { boxjs: output.boxjs, dts: { isExported: true, path: "./src/types.d.ts" } },
 	args: [...splash, ...feed, ...search, ...pgc, ...xlive, ...dynamic, ...view, ...dm, ...reply, ...privacy, ...storage, ...logLevel],
 });

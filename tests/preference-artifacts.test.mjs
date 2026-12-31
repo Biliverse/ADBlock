@@ -4,8 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
 import vm from "node:vm";
-import { ArgumentsBuilder } from "@iringo/arguments-builder";
-import { loadConfigFile } from "@iringo/utils";
+import { ArgumentsBuilder } from "@nsnanocat/arguments-builder";
 import { configAsset } from "../rollup.config.mjs";
 
 test("both release channels compile configuration responses from their own JSON artifact", async () => {
@@ -57,7 +56,7 @@ test("both release channels compile configuration responses from their own JSON 
 
 test("release and development builders expose Storage only through template arguments", async () => {
 	for (const channel of ["release", "dev"]) {
-		const { config } = await loadConfigFile({ configPath: path.resolve(`arguments-builder.${channel}.config.ts`) });
+		const { default: config } = await import(`../arguments-builder.${channel}.config.ts`);
 		const builder = new ArgumentsBuilder(config);
 		assert.match(builder.buildSurgeArguments().scriptParams, /Storage="\{\{\{Storage\}\}\}"/);
 		assert.match(builder.buildLoonArguments().scriptParams, /\{Storage\}/);
